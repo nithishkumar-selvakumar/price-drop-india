@@ -1,7 +1,8 @@
 import pino from 'pino';
+import { configs } from './configs';
 
 export const logger = pino({
-  level: process.env.LOG_LEVEL || 'info',
+  level: configs.logger.level || 'info',
   base: undefined,
   timestamp: pino.stdTimeFunctions.isoTime,
 });
