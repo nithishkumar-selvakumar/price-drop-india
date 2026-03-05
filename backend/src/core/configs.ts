@@ -8,12 +8,13 @@ export const configs = {
     isDev: env?.NODE_ENV === 'development',
     isProd: env?.NODE_ENV === 'production',
   },
-  db: {
+  database: {
     url: env?.DATABASE_URL,
-    poolSize: 10, // because of neon  the poolsize will be 10 by default, you can adjust it based on your needs
-    statementTimeout: 5000, // ms (server-side timeout)
-    slowQueryThreshold: 200, // ms (log if slower)
-    longQueryThreshold: 10000, // ms (log as error if slower)
+    poolSize: 10,
+    idleTimeout: 20,
+    connectTimeout: 10,
+    slowQueryThreshold: 200, // ms
+    longQueryThreshold: 10000, // ms
   },
   logger: {
     level: env?.LOG_LEVEL,
