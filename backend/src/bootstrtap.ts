@@ -1,9 +1,11 @@
 import { createApp } from './app';
 import { configs } from './core/configs';
 import { logger } from './core/logger';
+import './db/postgres';
+import { closeDatabase, connectDatabase } from './db/postgres';
 
 export async function bootstrap() {
-  logger.info('Starting analytics backend...');
+  logger.info({ appName: configs.app.name }, 'Started!');
 
   logger.info(
     configs.app.isDev
@@ -17,6 +19,7 @@ export async function bootstrap() {
   );
 
   // 1. connect to db
+  await connectDatabase();
 
   // 2. connect to redis( future)
 
@@ -26,14 +29,16 @@ export async function bootstrap() {
   // 4. start server
   const port = configs.app.port || 4000;
   const server = app.listen(port, () => {
-    logger.info(`Server is running on port ${port}`);
+    logger.info({ port }, 'Server started');
   });
 
   const shutdown = async () => {
     logger.info('Shutting down server...');
-    //  await pool.end();
-    server.close(() => {
+
+    server.close(async () => {
       logger.info('HTTP server closed.');
+
+      await closeDatabase();
       process.exit(0); // exit with success code
     });
   };

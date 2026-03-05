@@ -3,6 +3,8 @@ import cors from 'cors';
 import { requestId } from './core/middleware/requestId';
 import { routeName } from './core/middleware/routeName';
 import { requestLogger } from './core/middleware/requestLogger';
+import { db } from './db/postgres';
+import { runQuery } from './db/query';
 
 export function createApp() {
   const app = express();
@@ -14,7 +16,11 @@ export function createApp() {
   app.use(routeName);
   app.use(requestLogger);
 
-  app.get('/health', (_req: Request, res: Response) => {
+  app.get('/health', async (_req: Request, res: Response) => {
+    await runQuery('db-health', async () => {
+      return db?.execute('SELECT 1');
+    });
+
     res.json({
       status: 'ok',
     });
