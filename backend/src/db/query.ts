@@ -1,12 +1,11 @@
 import { configs } from '../core/configs';
 import { getLogger } from '../core/getLogger';
 
-const log = getLogger('db-query');
-
 export async function runQuery<T>(
   queryName: string,
   fn: () => Promise<T>,
 ): Promise<T> {
+  const log = getLogger('db-query');
   const start = performance.now();
 
   try {

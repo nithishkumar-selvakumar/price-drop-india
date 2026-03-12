@@ -5,7 +5,7 @@ export function routeName(req: Request, _res: Response, next: NextFunction) {
   const ctx = getContext();
 
   if (ctx) {
-    ctx.routeName = `${req.method} ${req.path}`;
+    ctx.routeName = `${req.method} ${req.baseUrl}${req.route?.path ?? ''}`;
   }
 
   next();

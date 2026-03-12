@@ -1,11 +1,11 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-type store = {
+type RequestContext = {
   requestId?: string;
   routeName?: string;
 };
 
-export const asyncContext = new AsyncLocalStorage<store>();
+export const asyncContext = new AsyncLocalStorage<RequestContext>();
 
 export function getContext() {
   return asyncContext.getStore();
