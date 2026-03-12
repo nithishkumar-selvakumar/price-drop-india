@@ -1,11 +1,11 @@
 import OpenAI from 'openai';
-import { configs } from '../core/configs';
+import { configs } from '../../../core/configs';
 
 const openai = new OpenAI({
   apiKey: configs.ai.openAIKey,
 });
 
-export async function openAiHelper(prompt: string) {
+export async function openAIClient(prompt: string) {
   const result = await openai.chat.completions.create({
     model: 'gpt-4.1-mini',
     messages: [

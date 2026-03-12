@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { parseProductUrl } from '../utils/urlParser';
-import { normalizeProduct } from '../services/productNormalizer.service';
+import { parseProductUrl } from '../../utils/urlParser';
+import { normalizeProduct } from './productNormalizer.service';
 
 export async function parseProduct(req: Request, res: Response) {
   const { url } = req.body;

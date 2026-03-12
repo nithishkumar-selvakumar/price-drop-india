@@ -1,9 +1,9 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { configs } from '../core/configs';
+import { configs } from '../../../core/configs';
 
 const genAI = new GoogleGenerativeAI(configs.ai.geminiKey);
 
-export async function geminiHelper(prompt: string) {
+export async function geminiClient(prompt: string) {
   const model = genAI.getGenerativeModel({
     model: 'gemini-1.5-flash',
   });

@@ -1,4 +1,4 @@
-import { callAI } from '../helper/ai.Helper';
+import { callAI } from './ai.Helper';
 
 export type NormalizedProduct = {
   brand: string | null;

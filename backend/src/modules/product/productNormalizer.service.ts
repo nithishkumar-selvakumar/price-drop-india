@@ -1,4 +1,4 @@
-import { normalizeWithAI } from './aiNormalizer.service';
+import { normalizeWithAI } from '../../integrations/ai/aiNormalizer.service';
 
 export async function normalizeProduct(title: string) {
   const lower = title.toLowerCase();

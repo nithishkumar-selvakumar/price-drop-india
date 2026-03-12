@@ -1,8 +1,8 @@
 import { detectPlatform } from './platformDetector';
-import { parseAmazonUrl } from './amazonParser';
-import { parseFlipkartUrl } from './flipkartParser';
-import { parseCromaUrl } from './cromaParser';
-import { parseRelianceUrl } from './relianceParser';
+import { parseAmazonUrl } from './parsers/amazonParser';
+import { parseFlipkartUrl } from './parsers/flipkartParser';
+import { parseCromaUrl } from './parsers/cromaParser';
+import { parseRelianceUrl } from './parsers/relianceParser';
 
 export function parseProductUrl(url: string) {
   const platform = detectPlatform(url);
