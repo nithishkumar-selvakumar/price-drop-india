@@ -8,7 +8,7 @@ export type AIModelProps = {
   prompt: string;
 };
 
-export const aiHelper = async (input: AIModelProps) => {
+export const callAI = async (input: AIModelProps) => {
   try {
     if (input.model === 'gemini') {
       return await geminiHelper(input.prompt);
