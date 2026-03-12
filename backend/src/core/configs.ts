@@ -19,4 +19,8 @@ export const configs = {
   logger: {
     level: env?.LOG_LEVEL,
   },
+  ai: {
+    geminiKey: env?.GEMINI_API_KEY,
+    openAIKey: env?.OPENAI_API_KEY,
+  },
 } as const;
